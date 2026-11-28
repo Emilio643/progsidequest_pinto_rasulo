@@ -1,4 +1,4 @@
-@startuml
+@startuml SideQuest_ER_Schema.pdf
 hide circle
 skinparam linetype ortho
 skinparam shadowing false
@@ -45,11 +45,12 @@ entity "MISSIONI" as missioni {
   * descrizione : TEXT
   copertina : VARCHAR(255)
   coordinate_luogo : VARCHAR(100)
+  raggio_coordinata_km: INT
   * modalita : ENUM
   durata_missione : INT
   * stato : ENUM
   * data_creazione : DATETIME
-  * ripetibile : BOOLEAN
+  * data_scadenza : DATETIME
 }
 
 entity "OBIETTIVI" as obiettivi {
@@ -73,6 +74,7 @@ entity "PARTECIPAZIONE" as partecipazione {
   data_fine : DATETIME
   * avanzamento : ENUM
   esito : ENUM
+  * punteggio_ottenuto: INT 
 }
 
 entity "PROGRESSO_OBIETTIVO" as progresso {
@@ -90,7 +92,8 @@ entity "BADGE" as badge {
   --
   * nome : VARCHAR(100) <<UNIQUE>>
   * descrizione : VARCHAR(300)
-  foto : VARCHAR(255)
+  * foto : VARCHAR(255)
+  * moltiplicatore: INT
 }
 
 entity "UTENTE_BADGE" as utente_badge {

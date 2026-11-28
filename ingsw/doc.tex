@@ -1,5 +1,5 @@
 \documentclass[italian,11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[utf8]{inputenc}
 \usepackage{babel}
 \usepackage[margin=2.5cm]{geometry}
@@ -8,209 +8,276 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
 
 % Scheda vuota per un requisito funzionale. Duplicare e rinumerare se necessario.
 \newcommand{\schedaRequisito}[1]{
-\subsubsection{RE#1 --}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
-\multicolumn{2}{|c|}{\textbf{Utenti per funzionalità}}\\\hline
-\textbf{Utente autenticato} & \textbf{Utente non autenticato}\\\hline
- & \\\hline
-\end{tabularx}
-\end{table}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
-Funzione & \\\hline
-Descrizione & \\\hline
-Input & \\\hline
-Fonte & \\\hline
-Output & \\\hline
-Azione & \\\hline
-Precondizione & \\\hline
-Effetti collaterali & \\\hline
-Use case & \\\hline
-\end{tabularx}
-\end{table}
+	\paragraph{RE#1 --}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
+			\multicolumn{2}{|c|}{\textbf{Utenti per funzionalità}}\\\hline
+			\textbf{Utente autenticato} & \textbf{Utente non autenticato}\\\hline
+			& \\\hline
+		\end{tabularx}
+	\end{table}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
+			Funzione & \\\hline
+			Descrizione & \\\hline
+			Input & \\\hline
+			Fonte & \\\hline
+			Output & \\\hline
+			Azione & \\\hline
+			Precondizione & \\\hline
+			Effetti collaterali & \\\hline
+			Use case & \\\hline
+		\end{tabularx}
+	\end{table}
 }
 
-\title{Specifica dei Requisiti}
-\author{}
-\date{}
+\title{Documento delle specifiche di Ingegneria del Software \newline SideQuest}
+\author{Emilio Pinto, Matteo Antonio Rasulo}
 \begin{document}
-\maketitle
-\tableofcontents
-\newpage
-
-\section{Introduzione}
-\subsection{Scopo}
-
-\subsection{Campo di applicazione}
-
-\subsection{Definizioni (Glossario)}
-
-\subsection{Riferimenti}
-
-\newpage
-\section{Descrizione generale}
-\subsection{Prospettiva del prodotto}
-
-\subsection{Funzionalità del prodotto}
-
-\subsection{Attori del sistema}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{3.5cm}|X|X|}\hline
-\multicolumn{3}{|c|}{\textbf{}}\\\hline
-\textbf{Descrizione} & \textbf{Esperienza e competenze tecniche} & \textbf{Principali interazioni con il sistema}\\\hline
- & & \\\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{3.5cm}|X|X|}\hline
-\multicolumn{3}{|c|}{\textbf{}}\\\hline
-\textbf{Descrizione} & \textbf{Esperienza e competenze tecniche} & \textbf{Principali interazioni con il sistema}\\\hline
- & & \\\hline
-\end{tabularx}
-\end{table}
-
-\newpage
-\section{Requisiti specifici}
-\subsection{Requisiti funzionali}
-\schedaRequisito{01}
-\schedaRequisito{02}
-\schedaRequisito{03}
-\schedaRequisito{04}
-\schedaRequisito{05}
-\schedaRequisito{06}
-\schedaRequisito{07}
-\schedaRequisito{08}
-\schedaRequisito{09}
-\schedaRequisito{10}
-\schedaRequisito{11}
-\schedaRequisito{12}
-\schedaRequisito{13}
-\schedaRequisito{14}
-\schedaRequisito{15}
-
-\newpage
-\subsection{Modellazione dei casi d'uso tramite Use Case Diagram}
-\subsubsection{Use Case Diagram}
-
-\subsubsection{Use Case Diagram parziale 1}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\subsubsection{Use Case Diagram parziale 2}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\subsubsection{Use Case Diagram parziale 3}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\subsubsection{Use Case Diagram parziale 4}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\subsubsection{Use Case Diagram parziale 5}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\subsubsection{Use Case Diagram parziale 6}
-\begin{itemize}
-\item
-\end{itemize}
-\begin{figure}[H]\centering
-\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
-\caption{}
-\end{figure}
-
-\newpage
-\subsection{Requisiti non funzionali}
-\subsubsection{RNF01 -- Sicurezza}
-
-\subsubsection{RNF02 -- Affidabilità}
-
-\subsubsection{RNF03 -- Prestazioni}
-
-\subsubsection{RNF04 -- Usabilità}
-
-\subsubsection{RNF05 -- Scalabilità}
-
-\subsubsection{RNF06 -- Portabilità e indipendenza tra componenti}
-
-\subsubsection{RNF07 -- Manutenibilità}
-
-\newpage
-\subsection{Formalizzazione di casi d'uso significativi}
-\subsubsection{Tabella di Cockburn 1}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{4cm}|X|}\hline
-\textbf{Use case} & \\\hline
-Goal in context & \\\hline
-Preconditions & \\\hline
-Success end condition & \\\hline
-Failed end condition & \\\hline
-Trigger & \\\hline
-Main scenario & \\\hline
-Extensions & \\\hline
-\end{tabularx}
-\end{table}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{1.5cm}|X|X|}\hline
-\textbf{Step} & \textbf{Attore} & \textbf{Risposta del sistema}\\\hline
- & & \\\hline
- & & \\\hline
- & & \\\hline
-\end{tabularx}
-\end{table}
-
-\subsubsection{Tabella di Cockburn 2}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{4cm}|X|}\hline
-\textbf{Use case} & \\\hline
-Goal in context & \\\hline
-Preconditions & \\\hline
-Success end condition & \\\hline
-Failed end condition & \\\hline
-Trigger & \\\hline
-Main scenario & \\\hline
-Extensions & \\\hline
-\end{tabularx}
-\end{table}
-\begin{table}[H]\centering
-\begin{tabularx}{\textwidth}{|p{1.5cm}|X|X|}\hline
-\textbf{Step} & \textbf{Attore} & \textbf{Risposta del sistema}\\\hline
- & & \\\hline
- & & \\\hline
- & & \\\hline
-\end{tabularx}
-\end{table}
-
+	\maketitle
+	\tableofcontents
+	\newpage
+	
+	\section{Capitolo 1 - SRS}
+	\subsection{Introduzione}
+	\subsubsection{Scopo}
+	Il presente documento costituisce la Specifica dei Requisiti Software (SRS) per il sistema \emph{SideQuest}, un'applicazione web sviluppata per la creazione e lo svolgimento di missioni esplorative e creative. \newline
+	L'obiettivo di questo capitolo è definire in maniera completa, coerente e non ambigua i requisiti funzionali, i requisiti non funzionali, i vincoli di dominio e i casi d'uso del sistema, stabilendo una base condivisa per la progettazione architetturale, lo sviluppo e la verifica del prodotto software.
+	
+	Il documento è indirizzato ai seguenti destinatari:
+	\begin{itemize}
+		\item \textbf{Committenti e docenti valutatori:} per verificare la corretta interpretazione del dominio applicativo e la conformità rispetto alle specifiche richieste;
+		\item \textbf{Team di sviluppo:} come riferimento vincolante per la modellazione dei dati, la progettazione dei componenti e l'implementazione del codice;
+		\item \textbf{Tester e analisti della qualità:} come base per la redazione dei piani di test funzionali, dei test di unità e delle attività di validazione.
+	\end{itemize}
+	
+	\subsubsection{Campo di applicazione}
+	L'applicazione permetterà di svolgere le seguenti funzionalità:
+	\begin{enumerate}
+		\item Permette ad utenti ospiti di: 
+		\begin{itemize}
+			\item visualizzare le missioni non geolocalizzate e le missioni geolocalizzate (se disponibili ed a seguito dell'approvazione dei permessi);
+			\item registrarsi inserendo email, nome utente, password, opzionalmente avatar (di default se non scelto);
+			\item effettuare il login ad un account registrato.
+		\end{itemize}
+		\item Permette ad utenti registrati e autenticati di: 
+		\begin{itemize}
+			\item effettuare il logout dall'account attualmente in uso;
+			\item modificare i propri dati o l'avatar;
+			\item visualizzare le notifiche ricevute;
+			\item visualizzare la classifica degli utenti;
+			\item visualizzare statistiche personali;
+			\item creare missioni;
+			\item partecipare a missioni;
+			\item gestire missioni avviate, visualizzare missioni avviate o concluse;
+			\item approvare o rifiutare missioni ricevute;
+			\item visualizzare missioni create, modificarle o annullarle;
+			\item ottenere badge che moltiplicano i punti ottenuti dalle missioni.
+		\end{itemize}
+		\item Permette ad utenti amministratori di:
+		\begin{itemize}
+			\item bannare utenti che ritiene non appropriati;
+			\item visualizzare una lista di tutti gli utenti;
+			\item invalidare missioni create da utenti;
+			\item tutte le funzionalità del punto 2.
+		\end{itemize}
+	\end{enumerate}
+	
+	\subsubsection{Definizioni (Glossario)}
+	TODO: PER IL MOMENTO NIENTE
+	
+	\subsubsection{Riferimenti}
+	Questo capitolo del documento è stato redatto in conformità con lo standard IEEE Std 830-1998. Per la definizione dettagliata dei casi d'uso si fa riferimento alle tabelle di Alistair Cockburn. Riferimenti bibliografici:
+	\begin{itemize}
+		\item \emph{IEEE Std 830-1998 (Revision of IEEE 830-1993) - IEEE Recommended Practice for Software Requirements Specifications}
+		\item \emph{Cockburn, A. (2001). Writing Effective Use Cases. Addison-Wesley}
+	\end{itemize}
+	\newpage
+	
+	\subsection{Descrizione generale}
+	\subsubsection{Prospettiva del prodotto}
+	\emph{SideQuest} è un'applicazione sviluppata per il web, progettata per essere scalabile grazie all'utilizzo del principio \emph{REST}, che suddivide il sistema in due componenti indipendenti: il front-end è completamente disaccoppiato dal back-end e comunica con esso esclusivamente tramite API esposte. \newline
+	L'utente ospite non ancora registrato può esplorare liberamente le missioni pubblicate (sia quelle prive di geolocalizzazione nella homepage sia quelle geolocalizzate sulla mappa, previa autorizzazione ai permessi di geolocalizzazione) per farsi un'idea dell'applicazione prima di registrarsi.
+	
+	\subsubsection{Funzionalità del prodotto}
+	L'applicazione consente agli utenti, previa registrazione e autenticazione nel sistema, di creare missioni per altri utenti registrati oppure di partecipare a missioni create da altri utenti. Le missioni sono suddivise in due macro-categorie:
+	\begin{itemize}
+		\item \textbf{Ordinarie:} gli obiettivi da svolgere per completare la missione sono visibili prima di avviare la partecipazione;
+		\item \textbf{Segrete a tempo:} gli obiettivi non sono visibili prima della partecipazione e un vincolo temporale impone di completare la missione entro un determinato lasso di tempo, oltre il quale la missione viene automaticamente registrata dal sistema come fallita (scaduta).
+	\end{itemize}
+	Gli obiettivi richiesti da una missione riguardano cinque categorie: l'esplorazione di un luogo, risolvere un enigma, svolgere un'attività culturale, realizzare una fotografia oppure eseguire una sfida creativa. Per dimostrare l'effettivo completamento di un obiettivo il sistema permette di inviare prove testuali o fotografiche (opzioni decise dal creatore durante la creazione della missione; è obbligatorio scegliere almeno una delle due opzioni). Al completamento di tutti gli obiettivi le prove saranno inviate, previa conferma del partecipante, all'utente creatore della missione, che si occuperà della verifica del corretto svolgimento e della conseguente approvazione (con assegnazione dei punti) o rifiuto.
+	
+	Ogni missione dispone inoltre di una \textbf{data di scadenza} (impostata di default a una settimana dalla creazione oppure modificabile dall'autore), oltre la quale nessun altro utente può parteciparvi. Il creatore di una missione può anche imporre due limiti opzionali di partecipazione (scegliendone uno, entrambi o nessuno):
+	\begin{itemize}
+		\item \textbf{Limite geografico:} scelta di un punto sulla mappa geografica e di un raggio in chilometri entro cui gli utenti (previa autorizzazione ai permessi di geolocalizzazione) possono partecipare alla missione;
+		\item \textbf{Limite d'esperienza:} limitazione della partecipazione ai soli utenti che hanno conseguito determinati \emph{badge} (achievement conseguibili al raggiungimento di specifici traguardi, consultabili in ogni momento nell'apposita sezione insieme alle istruzioni su come ottenerli; inoltre, il badge con moltiplicatore più alto conseguito dall'utente moltiplica i punti ottenuti al completamento di una missione).
+	\end{itemize}
+	I punti ottenuti al conseguimento delle missioni approvate (eventualmente incrementati dal moltiplicatore del badge) contribuiscono al punteggio totale dell'utente, determinando il posizionamento nella classifica degli utenti (consultabile in ogni momento nell'apposita sezione). Nell'area personale è inoltre possibile visualizzare statistiche sul proprio account, come il numero di missioni completate e il numero di tentativi falliti. È infine previsto un sistema di notifiche in tempo reale che avvisa l'utente sullo stato delle missioni create o partecipate, consultabili anche successivamente nell'area notifiche.
+	
+	\subsubsection{Scelte progettuali e assunzioni di dominio}
+	Per risolvere le ambiguità della specifica del committente si adottano le seguenti scelte progettuali:
+	\begin{itemize}
+		\item \textbf{Modifica e ritiro delle missioni:} una missione può essere ritirata o modificata dal creatore dopo la pubblicazione esclusivamente se non ha ancora utenti che vi hanno partecipato.
+		\item \textbf{Moderazione e cancellazione logica:} l'utente amministratore, oltre a partecipare come un normale utente del sistema, può invalidare missioni e bannare account ritenuti inopportuni. In entrambi i casi non viene effettuata una cancellazione fisica dal database, ma viene aggiornato lo stato di validità di account e missioni per preservare l'integrità referenziale dei dati.
+		\item \textbf{Irreversibilità e ricalcolo dei punti:} una volta eseguita un'operazione di ban o invalidazione, essa rimane permanente e non è prevista un'opzione di annullamento. A seguito del ban di un account tutte le missioni create da quell'utente vengono invalidate, le partecipazioni in corso vengono annullate con notifica agli utenti coinvolti e a tutti i partecipanti che le avevano conseguite vengono revocati e ricalcolati i punti ottenuti; lo stesso comportamento si applica in caso di invalidazione di una singola missione.
+	\end{itemize}
+	
+	\subsubsection{Utenti e Attori del sistema}
+	
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{3.5cm}|X|X|}\hline
+			\multicolumn{3}{|c|}{\textbf{}}\\\hline
+			\textbf{Descrizione} & \textbf{Esperienza e competenze tecniche} & \textbf{Principali interazioni con il sistema}\\\hline
+			& & \\\hline
+		\end{tabularx}
+	\end{table}
+	
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{3.5cm}|X|X|}\hline
+			\multicolumn{3}{|c|}{\textbf{}}\\\hline
+			\textbf{Descrizione} & \textbf{Esperienza e competenze tecniche} & \textbf{Principali interazioni con il sistema}\\\hline
+			& & \\\hline
+		\end{tabularx}
+	\end{table}
+	\subsubsection{Personas}
+	\newpage
+	\subsection{Requisiti specifici}
+	\subsubsection{Requisiti funzionali}
+	\schedaRequisito{01}
+	\schedaRequisito{02}
+	\schedaRequisito{03}
+	\schedaRequisito{04}
+	\schedaRequisito{05}
+	\schedaRequisito{06}
+	\schedaRequisito{07}
+	\schedaRequisito{08}
+	\schedaRequisito{09}
+	
+	\newpage
+	\subsection{Modellazione dei casi d'uso tramite Use Case Diagram}
+	\subsubsection{Use Case Diagram}
+	
+	\subsubsection{Use Case Diagram parziale 1}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\subsubsection{Use Case Diagram parziale 2}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\subsubsection{Use Case Diagram parziale 3}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\subsubsection{Use Case Diagram parziale 4}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\subsubsection{Use Case Diagram parziale 5}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\subsubsection{Use Case Diagram parziale 6}
+	\begin{itemize}
+		\item
+	\end{itemize}
+	\begin{figure}[H]\centering
+		\fbox{\parbox[c][3cm][c]{0.75\textwidth}{\centering}}
+		\caption{}
+	\end{figure}
+	
+	\newpage
+	\subsection{Requisiti non funzionali}
+	\subsubsection{RNF01 -- Sicurezza}
+	
+	\subsubsection{RNF02 -- Affidabilità}
+	
+	\subsubsection{RNF03 -- Prestazioni}
+	
+	\subsubsection{RNF04 -- Usabilità}
+	
+	\subsubsection{RNF05 -- Scalabilità}
+	
+	\subsubsection{RNF06 -- Portabilità e indipendenza tra componenti}
+	
+	\subsubsection{RNF07 -- Manutenibilità}
+	
+	\newpage
+	\subsection{Formalizzazione di casi d'uso significativi}
+	\subsubsection{Tabella di Cockburn 1}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{4cm}|X|}\hline
+			\textbf{Use case} & \\\hline
+			Goal in context & \\\hline
+			Preconditions & \\\hline
+			Success end condition & \\\hline
+			Failed end condition & \\\hline
+			Trigger & \\\hline
+			Main scenario & \\\hline
+			Extensions & \\\hline
+		\end{tabularx}
+	\end{table}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{1.5cm}|X|X|}\hline
+			\textbf{Step} & \textbf{Attore} & \textbf{Risposta del sistema}\\\hline
+			& & \\\hline
+			& & \\\hline
+			& & \\\hline
+		\end{tabularx}
+	\end{table}
+	
+	\subsubsection{Tabella di Cockburn 2}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{4cm}|X|}\hline
+			\textbf{Use case} & \\\hline
+			Goal in context & \\\hline
+			Preconditions & \\\hline
+			Success end condition & \\\hline
+			Failed end condition & \\\hline
+			Trigger & \\\hline
+			Main scenario & \\\hline
+			Extensions & \\\hline
+		\end{tabularx}
+	\end{table}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|p{1.5cm}|X|X|}\hline
+			\textbf{Step} & \textbf{Attore} & \textbf{Risposta del sistema}\\\hline
+			& & \\\hline
+			& & \\\hline
+			& & \\\hline
+		\end{tabularx}
+	\end{table}
+	
+	\subsection{Mockup delle interfacce}
+	Di seguito vengono riportati i mockup delle interfacce formalizzate tramite tabelle di Cockburn.
 \end{document}
