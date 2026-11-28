@@ -151,3 +151,11 @@ vite.config.ts.timestamp-*
 #visual paradigm save files
 *.vpp.*
 
+# Ignore generated ingsw documents except the source and PDF
+/ingsw/doc.*
+!/ingsw/doc.pdf
+!/ingsw/doc.tex
+
+
+
+
