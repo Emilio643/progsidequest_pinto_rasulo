@@ -11,30 +11,8 @@
 \setcounter{secnumdepth}{5}
 \setcounter{tocdepth}{5}
 
-% Scheda vuota per un requisito funzionale. Duplicare e rinumerare se necessario.
-\newcommand{\schedaRequisito}[1]{
-	\paragraph{RE#1 --}
-	\begin{table}[H]\centering
-		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
-			\multicolumn{2}{|c|}{\textbf{Utenti per funzionalità}}\\\hline
-			\textbf{Utente autenticato} & \textbf{Utente non autenticato}\\\hline
-			& \\\hline
-		\end{tabularx}
-	\end{table}
-	\begin{table}[H]\centering
-		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
-			Funzione & \\\hline
-			Descrizione & \\\hline
-			Input & \\\hline
-			Fonte & \\\hline
-			Output & \\\hline
-			Azione & \\\hline
-			Precondizione & \\\hline
-			Effetti collaterali & \\\hline
-			Use case & \\\hline
-		\end{tabularx}
-	\end{table}
-}
+% Scheda vuota per un requisito funzionale.
+
 
 \title{Documento delle specifiche di Ingegneria del Software \newline SideQuest}
 \author{Emilio Pinto, Matteo Antonio Rasulo}
@@ -148,15 +126,31 @@
 	\newpage
 	\subsection{Requisiti specifici}
 	\subsubsection{Requisiti funzionali}
-	\schedaRequisito{01}
-	\schedaRequisito{02}
-	\schedaRequisito{03}
-	\schedaRequisito{04}
-	\schedaRequisito{05}
-	\schedaRequisito{06}
-	\schedaRequisito{07}
-	\schedaRequisito{08}
-	\schedaRequisito{09}
+	Di seguito vengono riportati tutti i requisiti funzionali dell'applicativo mostrati per permessi di esecuzione e ne viene fornita una descrizione dettagliata.
+	
+	\paragraph{RE01}--
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|X|}\hline
+			\multicolumn{3}{|c|}{\textbf{Utenti per funzionalità}}\\\hline
+			\textbf{Utente registrato e autenticato} & \textbf{Utente non registrato} & \textbf{Admin}\\\hline
+			 &  & 
+			\\\hline
+		\end{tabularx}
+	\end{table}
+	\begin{table}[H]\centering
+		\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|X|}\hline
+			Funzione & \\\hline
+			Descrizione & \\\hline
+			Input & \\\hline
+			Fonte & \\\hline
+			Output & \\\hline
+			Azione & \\\hline
+			Precondizione & \\\hline
+			Effetti collaterali & \\\hline
+			Use case & \\\hline
+		\end{tabularx}
+	\end{table} 
+	
 	
 	\newpage
 	\subsection{Modellazione dei casi d'uso tramite Use Case Diagram}
