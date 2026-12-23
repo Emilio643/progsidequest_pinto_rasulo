@@ -1,7 +1,7 @@
 import {DataTypes} from "sequelize";
 
 export function createModel(database){
-    database.define("Missione_Condizione_Badge", {
+    database.define("Missione_condizione_badge", {
         id_missione: {
             type: DataTypes.INTEGER,
             primaryKey: true,

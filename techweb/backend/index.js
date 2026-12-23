@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import swaggerUI from "swagger-ui-express";
 import swaggerJSDoc from "swagger-jsdoc";
 
+
 //importare i router
 
 const app = express();
@@ -47,6 +48,5 @@ app.use( (err, req, res, next) => {
     description: err.message || "An error occurred"
   });
 });
-
 
 app.listen(PORT);   
