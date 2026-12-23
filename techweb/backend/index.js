@@ -1,6 +1,7 @@
 import express from "express";
-import morgan from "morgan"; //popular logging middleware (http://expressjs.com/en/resources/middleware/morgan.html)
+import morgan from "morgan"; 
 import cors from "cors";
+import rateLimit from "express-rate-limit";
 import swaggerUI from "swagger-ui-express";
 import swaggerJSDoc from "swagger-jsdoc";
 
@@ -10,6 +11,17 @@ const app = express();
 const PORT = process.env.PORT;
 
 app.use(morgan('dev'));
+
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, //15 minuti
+  limit: 100, //max 100 richieste ogni 15 minuti per IP
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: "Troppe richieste, riprova più tardi."
+  }
+});
+app.use(globalLimiter);
 
 const allowedOrigins = [
   `http://localhost:${PORT}`, //se stesso
