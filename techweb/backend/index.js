@@ -21,7 +21,7 @@ const globalLimiter = rateLimit({
     error: "Troppe richieste, riprova più tardi."
   }
 });
-app.use(globalLimiter);
+
 
 const allowedOrigins = [
   `http://localhost:${PORT}`, //se stesso
@@ -32,7 +32,7 @@ app.use(cors({
   origin: allowedOrigins,
   credentials: true
 }));
-
+app.use(globalLimiter);
 
 app.use(express.json());
 
