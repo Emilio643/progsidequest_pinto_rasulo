@@ -1,17 +1,17 @@
-import {Datatypes} from "sequelize";
+import {DataTypes} from "sequelize";
 
 export function createModel(database){
     database.define("Utente_badge", {
         id_utente:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         id_badge:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         data_ottenimento:{
-            type: Datatypes.DATE,
+            type: DataTypes.DATE,
             allowNull: false
         }
     })

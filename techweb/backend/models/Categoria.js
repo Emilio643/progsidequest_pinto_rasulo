@@ -1,9 +1,9 @@
-import {Datatypes} from "sequelize";
+import {DataTypes} from "sequelize";
 
 export function createModel(database) {
     database.define("Catagoria", {
         nome:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
             primaryKey: true
         }
     })

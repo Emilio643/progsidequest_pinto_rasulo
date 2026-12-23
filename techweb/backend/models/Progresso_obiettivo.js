@@ -1,28 +1,28 @@
-import {Datatypes} from "sequelize";
+import {DataTypes} from "sequelize";
 
 export function createModel(database){
     database.define("Progresso_obiettivo", {
         id_partecipazione:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         id_obiettivo:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         completato:{
-            type: Datatypes.BOOLEAN,
+            type: DataTypes.BOOLEAN,
             allowNull: false,
             defaultValue: false
         },
         prova_testo:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
         },
         prova_foto:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
         },
         data_completamento:{
-            type: Datatypes.DATE
+            type: DataTypes.DATE
         }
     })
 }

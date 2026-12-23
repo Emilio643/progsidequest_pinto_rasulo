@@ -1,53 +1,53 @@
-import {Datatypes} from "sequelize";
+import {DataTypes} from "sequelize";
 
 export function createModel(database){
     database.define("Missioni",{
         id_missione:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         id_autore:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             allowNull: false
         },
         categoria_nome:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
             allowNull: false
         },
         titolo:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
             allowNull: false
         },
         descrizione:{
-            type: Datatypes.STRING,
+            type: DataTypes.STRING,
             allowNull: false
         },
         copertina:{
-            type: Datatypes.STRING
+            type: DataTypes.STRING
         },
         coordinate_luogo:{
-            type: Datatypes.STRING
+            type: DataTypes.STRING
         },
         raggio_coordinata_km:{
-            type: Datatypes.INTEGER
+            type: DataTypes.INTEGER
         },
         modalita:{
-            type: Datatypes.ENUM('normale', 'segreta a tempo'),
+            type: DataTypes.ENUM('normale', 'segreta a tempo'),
             allowNull: false
         },
         durata_missione:{
-            type: Datatypes.INTEGER
+            type: DataTypes.INTEGER
         },
         stato:{
-            type: Datatypes.ENUM('valida', 'invalida'),
+            type: DataTypes.ENUM('valida', 'invalida'),
             allowNull: false
         },
         data_creazione:{
-            type: Datatypes.DATE,
+            type: DataTypes.DATE,
             allowNull: false
         },
         data_scadenza:{
-            type: Datatypes.DATE,
+            type: DataTypes.DATE,
             allowNull: false
         }
     })
