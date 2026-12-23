@@ -4,7 +4,6 @@ import cors from "cors";
 import rateLimit from "express-rate-limit";
 import swaggerUI from "swagger-ui-express";
 import swaggerJSDoc from "swagger-jsdoc";
-import {Categoria} from "./models/Database.js" //test
 
 
 //importare i router
@@ -49,10 +48,5 @@ app.use( (err, req, res, next) => {
     description: err.message || "An error occurred"
   });
 });
-let user = await Categoria.create({
-        nome: "test"
-    })
-
-console.log(user);
 
 app.listen(PORT);   
