@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Progetto di Ingegneria Software e Teconologie Web di Emilio Pinto e Matteo Antonio Rasulo.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start-frontend": "nodemon ./frontend/index.js",
-    "start-backend": "nodemon ./backend/index.js"
+    "start-frontend": "nodemon ./techweb/frontend/index.js",
+    "start-backend": "nodemon ./techweb/backend/index.js"
   },
   "repository": {
     "type": "git",
