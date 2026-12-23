@@ -1,38 +1,38 @@
-import {Datatypes} from "sequelize";
+import {DataTypes} from "sequelize";
 
 export function createModel(database){
     database.define("Partecipazione", {
         id_partecipazione:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         id_utente:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             allowNull: false
         },
         id_missione:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             allowNull: false
         },
         data_inizio:{
-            type: Datatypes.DATE,
+            type: DataTypes.DATE,
             allowNull: false
         },
         data_scadenza_timer:{
-            type: Datatypes.DATE
+            type: DataTypes.DATE
         },
         data_fine:{
-            type: Datatypes.DATE
+            type: DataTypes.DATE
         },
         avanzamento:{
-            type: Datatypes.ENUM('in_corso', 'annullata', 'completata'),
+            type: DataTypes.ENUM('in_corso', 'annullata', 'completata'),
             allowNull: false
         },
         esito:{
-            type: Datatypes.ENUM('approvata', 'rifiutata')
+            type: DataTypes.ENUM('approvata', 'rifiutata')
         },
         punteggio_ottenuto:{
-            type: Datatypes.INTEGER,
+            type: DataTypes.INTEGER,
             allowNull: false
         }
     })
