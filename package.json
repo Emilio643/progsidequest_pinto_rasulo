@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "start-frontend": "nodemon ./techweb/frontend/index.js",
-    "start-backend": "nodemon ./techweb/backend/index.js"
+    "start-backend": "nodemon ./techweb/backend/index.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "repository": {
     "type": "git",
@@ -19,6 +21,7 @@
   },
   "homepage": "https://github.com/Emilio643/progsidequest_pinto_rasulo#readme",
   "dependencies": {
+    "argon2": "^0.45.3",
     "connect-flash": "^0.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
@@ -39,6 +42,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
   }
 }
