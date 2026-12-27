@@ -162,3 +162,6 @@ vite.config.ts.timestamp-*
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Persistent SQLite database used only by the backend route tests
+/tests/database.test.sqlite
