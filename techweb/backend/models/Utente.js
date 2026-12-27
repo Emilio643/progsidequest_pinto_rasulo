@@ -1,6 +1,5 @@
 import {DataTypes} from "sequelize";
 
-import {createHash} from "crypto";
 
 export function createModel(database){
     database.define("Utente", {
@@ -23,10 +22,6 @@ export function createModel(database){
         password:{
             type: DataTypes.STRING,
             allowNull: false,
-            set(value){
-                let hash = createHash("sha256");
-                this.setDataValue("password", hash.update(value).digest("hex"));
-            }
         },
         nome: {
             type: DataTypes.STRING(50),
@@ -42,7 +37,7 @@ export function createModel(database){
         },
         avatar: {
             type: DataTypes.STRING(255),
-            allowNull: true //TODO: è opzionale ma se non caricata viene messa una di default
+            allowNull: true //è opzionale ma se non caricata viene messa una di default
         },
         punti: {
             type: DataTypes.INTEGER,
