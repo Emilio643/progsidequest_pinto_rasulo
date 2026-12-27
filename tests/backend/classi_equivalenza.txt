@@ -1,0 +1,171 @@
+TABELLE DEI TEST BLACK-BOX
+=========================
+
+Suite: tests/backend/{signup,login,update-infos,update-password,user-info,admin-users}.test.js (Vitest)
+Database: `tests/database.test.sqlite`; tabella utenti ripulita prima di ogni
+test. Il file dedicato resta nella cartella `tests`.
+Le notazioni delle classi usano insiemi e predicati sugli input:
+- S = insieme delle stringhe;
+- trim(s) = stringa s senza spazi ai bordi;
+- emailValida(s) = formato email accettato da Sequelize;
+- tokenValido(u) = JWT valido che identifica l'utente u;
+- admin(u) = l'utente u ha is_admin=true nel database.
+
+
+POST /signup
+------------
+
+Classi di equivalenza usate:
+- SU1 username: {s ∈ S | |trim(s)| > 0}; password: {s ∈ S | |trim(s)| > 0};
+  email: {s ∈ S | emailValida(s) ∧ non già usata}; nome/cognome:
+  {s ∈ S | |trim(s)| > 0}; bio: {missing} ∪ S.
+- SU2 bio: {missing}.
+- SU3 username: {missing}.
+- SU4 username: {number} (rappresentante di ogni valore non-stringa).
+- SU5 bio: {number} (rappresentante del tipo non ammesso per il campo opzionale).
+- SU6 username: {s ∈ S | s già presente nel DB}.
+- SU7 email: {s ∈ S | emailValida(s) ∧ s già presente nel DB}.
+- SU8 email: {s ∈ S | ¬emailValida(s)}.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| crea un utente con dati validi | username/email assenti dal DB | body completo valido | `200`; JSON utente senza `password` | `nuovo` è persistito | SU1
+| accetta la registrazione senza il campo bio opzionale | username/email assenti dal DB | body valido, `bio=missing` | `200` | utente persistito; bio assente/null | SU2
+| rifiuta la registrazione senza username | database senza `nuovo` | body valido, `username=missing` | `400` | nessun utente creato | SU3
+| rifiuta un campo obbligatorio di tipo non stringa | database senza `nuovo` | body valido, `username=42` | `400` | nessun utente creato | SU4
+| rifiuta una bio non stringa in registrazione | database senza `nuovo` | body valido, `bio=12` | `400` | nessun utente creato | SU5
+| rifiuta uno username duplicato | esiste `nuovo` con altra email | body valido con `username:"nuovo"` | `409` | resta un solo `nuovo` | SU6
+| rifiuta un indirizzo email già usato | esiste `esistente` con `usata@example.com` | body valido con `email:"usata@example.com"` | `409` | nessun secondo utente creato | SU7
+| rifiuta un indirizzo email malformato | database vuoto | body valido con `email:"non-email"` | `422` | nessun utente creato | SU8
+
+
+POST /login
+-----------
+
+Classi di equivalenza usate:
+- LI1 username: {s ∈ S | |trim(s)| > 0 ∧ s presente}; password: {s ∈ S |
+  verificaArgon2(hashSalvato, s)=true}.
+- LI2 username presente; password: {s ∈ S | verificaArgon2(...,s)=false}.
+- LI3 username: {s ∈ S | s non presente}; password: {s ∈ S | |trim(s)| > 0}.
+- LI4 username: {number} (rappresentante del tipo non stringa).
+- LI5 password: {missing}.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| restituisce un token con credenziali valide | `utente1` esiste; hash Argon2 della password `password123` | username e password corretti | `200`; body stringa JWT non vuota | DB invariato | LI1
+| rifiuta una password errata | `utente1` esiste con hash di `password123` | username valido, password errata | `401` | DB invariato | LI2
+| rifiuta un username inesistente | database senza `inesistente` | username assente dal DB, password stringa | `401` | DB invariato | LI3
+| rifiuta credenziali con username non stringa | esiste `utente1` | username=42, password stringa | `401` | DB invariato; nessun errore runtime | LI4
+| rifiuta il login senza password | esiste `utente1` | username valido, password assente | `401` | DB invariato | LI5
+
+
+POST /updateInfos
+-----------------
+
+Classi di equivalenza usate:
+- UI1 token: {t | tokenValido(t,u)}; email: {s ∈ S | emailValida(s) ∧ non
+  assegnata ad altro utente}; nome/cognome: {s ∈ S | |trim(s)| > 0}; bio:
+  {missing} ∪ S.
+- UI2 token: {missing}.
+- UI3 tokenValido(t,utente1); body.username: {utente2}, con utente2 ≠ utente1;
+  email/nome/cognome validi.
+- UI4 nome: {number} (rappresentante di campo obbligatorio non-stringa).
+- UI5 email: {missing}.
+- UI6 bio: {number} (rappresentante del tipo non ammesso per il campo opzionale).
+- UI7 email: {s ∈ S | ¬emailValida(s)}.
+- UI8 email: {s ∈ S | emailValida(s) ∧ assegnata a un altro utente}.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| rifiuta la modifica senza token | esiste `utente1` | body valido; Authorization assente | `403` | profilo invariato | UI2
+| aggiorna le informazioni dell'utente autenticato | esiste `utente1`; token valido di `utente1` | tutti i campi profilo validi | `200` con messaggio di successo | profilo di `utente1` aggiornato | UI1
+| ignora lo username nel body e modifica solo il proprietario del token | esistono `utente1`, `utente2`; token di `utente1` | body contiene username di `utente2`; campi profilo validi | `200` | cambia `utente1`; `utente2` resta invariato | UI3
+| rifiuta campi profilo obbligatori di tipo errato | esiste `utente1`; token valido | nome=7; altri campi validi | `422` | profilo invariato | UI4
+| rifiuta l'aggiornamento senza email | esiste `utente1`; token valido | email assente; altri campi validi | `422` | email invariata | UI5
+| rifiuta una bio non stringa durante l'aggiornamento | esiste `utente1`; token valido | bio=12; altri campi validi | `422` | profilo invariato | UI6
+| rifiuta un'email malformata durante l'aggiornamento | esiste `utente1`; token valido | email malformata; altri campi validi | `422` | email invariata | UI7
+| rifiuta un'email già appartenente a un altro utente | esistono `utente1`, `utente2`; token di `utente1` | email di `utente2`; altri campi validi | `409` | email di entrambi invariata | UI8
+
+
+POST /updatePassword
+--------------------
+
+Classi di equivalenza usate:
+- UP1 tokenValido(t,u); password: {s ∈ S | |trim(s)| ≥ 8}.
+- UP2 password: {s ∈ S | 0 < |trim(s)| < 8}.
+- UP3 password: {number} (rappresentante del tipo non stringa).
+- UP4 password: {missing}.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| aggiorna una password valida | esiste `utente1`; token valido | password stringa di almeno 8 caratteri | `200` | password memorizzata come hash Argon2 | UP1
+| rifiuta una password troppo corta | esiste `utente1`; token valido | password stringa di 7 caratteri | `422` | hash precedente invariato | UP2
+| rifiuta una password non stringa | esiste `utente1`; token valido | password=12345678 | `422` | password invariata | UP3
+| rifiuta il cambio password senza password | esiste `utente1`; token valido | body vuoto | `422` | password invariata | UP4
+
+
+GET /getInfos
+-------------
+
+Classi di equivalenza usate:
+- GI1: {t | tokenValido(t,u) ∧ u esiste nel DB}.
+- GI2: token={missing}.
+- GI3: token={t | ¬tokenValido(t,u)}.
+- GI4: {t | tokenValido(t,u) ∧ username(u) non esiste nel DB}.
+- GI5: {t | tokenValido(t,u) ∧ username(u)=""}.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| restituisce le informazioni del proprietario del token | utente presente | GET con token valido dell'utente | `200`; campi profilo previsti senza password | DB invariato | GI1
+| nega la richiesta senza token | utente presente | GET senza Authorization | `403` | nessun profilo restituito | GI2
+| nega la richiesta con token non valido | nessuna | GET con bearer malformato | `403` | nessun profilo restituito | GI3
+| restituisce 404 se il token identifica un utente inesistente | nessun utente con username nel token | GET con token firmato per `inesistente` | `404` | nessun profilo restituito | GI4
+| rifiuta un username vuoto nel token | nessun utente con username vuoto | GET con token firmato per `""` | `400` | nessun profilo restituito | GI5
+
+
+GET /admin/users/:page
+----------------------
+
+Classi di equivalenza usate:
+- AD1 token: {t | tokenValido(t,u) ∧ admin(u)}; page: {n ∈ ℤ | n ≥ 1 ∧
+  offset(n) contiene utenti}; risultato con meno di 50 utenti.
+- AD2 tokenValido(t,u) ∧ ¬admin(u).
+- AD3 token: {missing}.
+- AD4 token: {t | ¬tokenValido(t,u)}.
+- AD5 page: {s ∈ S | Number(s) non è un intero}; rappresentante `"abc"`.
+- AD6 page: {s ∈ S | Number(s) ∉ ℤ}; rappresentante `"1.5"`.
+- AD7 page: {n ∈ ℤ | n < 1}; rappresentante `0`.
+- AD8 page: {n ∈ ℤ | n ≥ 1 ∧ query restituisce 0 utenti}; pagina 2 con dataset
+  di un solo utente.
+- AD9 pagina con almeno 51 utenti: pagina 1 restituisce 50 e `hasMore=true`;
+  pagina 2 restituisce il residuo e `hasMore=false`.
+
+| Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
+|---|---|---|---|---|---|
+| restituisce la prima pagina a un amministratore senza password | admin e utente normale presenti | page=1, token admin | `200`; 2 utenti, nessuna password, `hasMore=false` | DB invariato | AD1
+| nega l'elenco a un utente non amministratore | utente normale presente | page=1, token valido non-admin | `403` | nessun elenco restituito | AD2
+| nega l'elenco senza token | admin presente | page=1, token assente | `403` | nessun elenco restituito | AD3
+| nega l'elenco con un token non valido | admin presente | page=1, token malformato | `403` | nessun elenco restituito | AD4
+| rifiuta un parametro pagina non numerico | admin presente | page="abc", token admin | `400` | nessun elenco restituito | AD5
+| rifiuta una pagina frazionaria | admin presente | page="1.5", token admin | `400` | nessun elenco restituito | AD6
+| rifiuta una pagina minore di uno | admin presente | page=0, token admin | `400` | nessun elenco restituito | AD7
+| restituisce 404 per una pagina senza utenti | admin e un utente presenti | page=2, token admin | `404` | DB invariato | AD8
+| paginazione: restituisce 50 utenti e riprende dalla pagina successiva | admin e altri 50 utenti presenti | page=1, poi page=2; token admin | prima 50/hasMore=true; seconda 1/hasMore=false | ID ordinati, pagine non sovrapposte, password escluse | AD9
+
+
+STATO NOTO
+==========
+
+Il test signup richiede una risposta senza `password`. La fixture createUser
+usa Argon2 per creare account realistici. Prima di aggiungere /getInfos, la
+suite era verde con 34 test passati; eseguire di nuovo npm test dopo aver
+aggiunto i cinque casi /getInfos.
+
+INDIPENDENZA DEI TEST
+====================
+
+Prima di ogni test, il hook beforeEach esegue Utente.destroy({ where: {} }).
+Ogni caso crea quindi i propri utenti e non dipende dai record lasciati da un
+caso precedente. Se un'asserzione fallisce, Vitest continua gli altri casi e
+prima di ciascuno ripulisce la tabella utenti. I file di test girano in
+sequenza e usano solo `tests/database.test.sqlite`; non toccano `database.sqlite`.
