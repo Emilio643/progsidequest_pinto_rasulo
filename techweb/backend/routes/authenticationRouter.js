@@ -6,12 +6,15 @@ export const authenticationRouter = express.Router();
 
 authenticationRouter.post("/login", async (req, res) => {
   let isAuthenticated = await AuthenticationController.checkCredentials(req);
-  if (isAuthenticated) {
-    res.status(200);
+  if (isAuthenticated.status) {
+    res.status(isAuthenticated.code);
     res.json(AuthenticationController.issueToken(req.body.username));
   } else {
-    res.status(401);
-    res.json({ error: "Credenziali non valide, riprova." });
+    res.status(isAuthenticated.code);
+    if(isAuthenticated.code === 401)
+      res.json({ error: "Credenziali non valide, riprova." });
+    else
+      res.json({ error: "L'utente è stato bannato." });
   }
 });
 
