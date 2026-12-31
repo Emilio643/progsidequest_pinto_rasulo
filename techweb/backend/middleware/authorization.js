@@ -5,8 +5,8 @@ export async function enforceAuthentication(req, res, next) {
     const authHeader = req.headers['authorization']
     const token = authHeader?.split(' ')[1];
     if (!token) {
-        next({ status: 403, message: "Non sei autorizzato." });
-        return;
+        return next({ status: 403, message: "Non sei autorizzato." });
+        
     }
     AuthenticationController.isTokenValid(token, async (err, decodedToken) => {
         if (err) {
