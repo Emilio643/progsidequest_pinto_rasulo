@@ -41,6 +41,25 @@ describe("POST /signup", () => {
 
   /*
    * Mini documentazione black-box
+   * Classe: password con meno di 8 caratteri.
+   * Precondizioni: database senza l'utente "nuovo".
+   * Input: body valido con password di 7 caratteri.
+   * Output atteso: HTTP 400.
+   * Postcondizione: nessun account creato.
+   * Classi coperte: password sotto la lunghezza minima.
+   */
+  it("rifiuta una password di meno di 8 caratteri", async () => {
+    const response = await send("/signup", {
+      method: "POST",
+      body: signupBody({ password: "corta7!" })
+    });
+
+    expect(response.status).toBe(400);
+    expect(await Utente.count()).toBe(0);
+  });
+
+  /*
+   * Mini documentazione black-box
    * Classe: campo obbligatorio omesso.
    * Precondizioni: database vuoto.
    * Input: body signup privo di username, con gli altri dati validi.

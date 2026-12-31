@@ -60,6 +60,19 @@ describe("POST /login", () => {
     expect(response.status).toBe(401);
   });
 
+  it("rifiuta il login di un utente bannato", async () => {
+    const user = await createUser();
+    await user.update({ is_banned: true });
+
+    const response = await send("/login", {
+      method: "POST",
+      body: { username: "utente1", password: "password123" }
+    });
+
+    expect(response.status).toBe(403);
+    expect(response.data.error).toMatch(/bannato/i);
+  });
+
   /*
    * Mini documentazione black-box
    * Classe: username mancante o di tipo errato.

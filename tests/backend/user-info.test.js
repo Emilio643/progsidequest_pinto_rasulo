@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { createUser, send, tokenFor } from "./setup.js";
+import { describe, expect, it, vi } from "vitest";
+import { createUser, send, tokenFor, Utente } from "./setup.js";
 
 describe("GET /getInfos", () => {
   /*
@@ -25,6 +25,28 @@ describe("GET /getInfos", () => {
       punti: 0
     });
     expect(response.data).not.toHaveProperty("password");
+  });
+
+  it("nega un token valido se il proprietario è stato bannato", async () => {
+    const user = await createUser({ username: "utente1" });
+    const token = tokenFor("utente1");
+    await user.update({ is_banned: true });
+
+    const response = await send("/getInfos", { token });
+
+    expect(response.status).toBe(403);
+    expect(response.data.description).toMatch(/bannato/i);
+  });
+
+  it("nega la richiesta se la verifica del ban fallisce", async () => {
+    await createUser({ username: "utente1" });
+    const findOne = vi.spyOn(Utente, "findOne").mockRejectedValueOnce(new Error("DB unavailable"));
+    try {
+      const response = await send("/getInfos", { token: tokenFor("utente1") });
+      expect(response.status).toBe(500);
+    } finally {
+      findOne.mockRestore();
+    }
   });
 
   /*

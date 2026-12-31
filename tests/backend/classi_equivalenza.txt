@@ -16,7 +16,7 @@ POST /signup
 ------------
 
 Classi di equivalenza usate:
-- SU1 username: {s ∈ S | |trim(s)| > 0}; password: {s ∈ S | |trim(s)| > 0};
+- SU1 username: {s ∈ S | |trim(s)| > 0}; password: {s ∈ S | |s| ≥ 8};
   email: {s ∈ S | emailValida(s) ∧ non già usata}; nome/cognome:
   {s ∈ S | |trim(s)| > 0}; bio: {missing} ∪ S.
 - SU2 bio: {missing}.
@@ -26,6 +26,7 @@ Classi di equivalenza usate:
 - SU6 username: {s ∈ S | s già presente nel DB}.
 - SU7 email: {s ∈ S | emailValida(s) ∧ s già presente nel DB}.
 - SU8 email: {s ∈ S | ¬emailValida(s)}.
+- SU9 password: {s ∈ S | |s| < 8}.
 
 | Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
 |---|---|---|---|---|---|
@@ -37,6 +38,7 @@ Classi di equivalenza usate:
 | rifiuta uno username duplicato | esiste `nuovo` con altra email | body valido con `username:"nuovo"` | `409` | resta un solo `nuovo` | SU6
 | rifiuta un indirizzo email già usato | esiste `esistente` con `usata@example.com` | body valido con `email:"usata@example.com"` | `409` | nessun secondo utente creato | SU7
 | rifiuta un indirizzo email malformato | database vuoto | body valido con `email:"non-email"` | `422` | nessun utente creato | SU8
+| rifiuta una password di meno di 8 caratteri | database vuoto | body valido con password di 7 caratteri | `400` | nessun utente creato | SU9
 
 
 POST /login
@@ -49,6 +51,7 @@ Classi di equivalenza usate:
 - LI3 username: {s ∈ S | s non presente}; password: {s ∈ S | |trim(s)| > 0}.
 - LI4 username: {number} (rappresentante del tipo non stringa).
 - LI5 password: {missing}.
+- LI6 username presente; account bannato; password corretta.
 
 | Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
 |---|---|---|---|---|---|
@@ -57,6 +60,7 @@ Classi di equivalenza usate:
 | rifiuta un username inesistente | database senza `inesistente` | username assente dal DB, password stringa | `401` | DB invariato | LI3
 | rifiuta credenziali con username non stringa | esiste `utente1` | username=42, password stringa | `401` | DB invariato; nessun errore runtime | LI4
 | rifiuta il login senza password | esiste `utente1` | username valido, password assente | `401` | DB invariato | LI5
+| rifiuta il login di un utente bannato | `utente1` esiste ed è bannato; password corretta | credenziali valide dell'utente bannato | `403`; messaggio di ban | DB invariato; nessun token emesso | LI6
 
 
 POST /updateInfos
@@ -113,6 +117,8 @@ Classi di equivalenza usate:
 - GI3: token={t | ¬tokenValido(t,u)}.
 - GI4: {t | tokenValido(t,u) ∧ username(u) non esiste nel DB}.
 - GI5: {t | tokenValido(t,u) ∧ username(u)=""}.
+- GI6: token valido per utente presente ma bannato.
+- GI7: token valido per utente presente; query di verifica ban fallisce.
 
 | Test | Precondizioni | Input | Output atteso | Postcondizioni | Classi coperte |
 |---|---|---|---|---|---|
@@ -121,6 +127,8 @@ Classi di equivalenza usate:
 | nega la richiesta con token non valido | nessuna | GET con bearer malformato | `403` | nessun profilo restituito | GI3
 | restituisce 404 se il token identifica un utente inesistente | nessun utente con username nel token | GET con token firmato per `inesistente` | `404` | nessun profilo restituito | GI4
 | rifiuta un username vuoto nel token | nessun utente con username vuoto | GET con token firmato per `""` | `400` | nessun profilo restituito | GI5
+| nega un token valido se il proprietario è bannato | utente presente e bannato | GET con il suo token già emesso | `403` | nessun profilo restituito | GI6
+| nega la richiesta se la verifica del ban fallisce | query `findOne` simulata con errore | GET con token valido | `500` | nessun profilo restituito; route non eseguita | GI7
 
 
 GET /admin/users/:page
