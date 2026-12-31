@@ -1,7 +1,13 @@
 import multer from 'multer';
 import path from 'path';
+import { fileURLToPath } from "node:url";
 
-const uploadDir = path.join(process.cwd(), 'images');
+//TODO aggiungere controller e route per visualizzazione di immagini
+
+
+
+const currentDir = path.dirname(fileURLToPath(import.meta.url));
+const uploadDir = path.join(currentDir, "..", "images");
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

@@ -1,5 +1,6 @@
 import express from "express";
 import { AuthenticationController } from "../controllers/AuthenticationController.js";
+import { uploadImage } from "../middleware/imageUpload.js";
 
 
 export const authenticationRouter = express.Router();
@@ -18,7 +19,7 @@ authenticationRouter.post("/login", async (req, res) => {
   }
 });
 
-authenticationRouter.post("/signup", (req, res, next) => {
+authenticationRouter.post("/signup", uploadImage.single("image"), (req, res, next) => {
   AuthenticationController.saveUser(req, res).then((user) => {
     const userResponse = {
     id_utente: user.id_utente,
